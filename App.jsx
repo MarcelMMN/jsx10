@@ -1,15 +1,29 @@
-import { useState } from "react"; 
+import React from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
-  const [isLogin, setIsLogin] = useState(false);
+  const skills = ["HTML", "CSS", "JavaScript", "React"];
 
   return (
     <div>
-      {/* Changed parenthesies to curly braces below */}
-      <h1>{isLogin ? "Welcome!" : "Please Login"}</h1>
-      <button onClick={() => setIsLogin(!isLogin)}>
-        {isLogin ? "Logout" : "Login"}
-      </button>
+      <Navbar />
+      <Hero />
+      <About
+        name="Marcel"
+        age={16}
+        city="Lublinie"
+        university="Zsipow" 
+      />
+      <Skills skillsList={skills} />
+      <Projects />
+      <Contact />
+      <Footer />
     </div>
   );
 }
